@@ -1,7 +1,7 @@
 const app = require('./app');
 
 const port = Number(process.env.PORT || 3000);
-app.listen(port, () => {
+app.listen(port, process.env.CYBAR_BIND_HOST || undefined, () => {
     console.log('========================================');
     console.log('Cybar 服务器启动成功');
     console.log(`访问地址: http://localhost:${port}`);

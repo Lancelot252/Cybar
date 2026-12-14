@@ -1,5 +1,13 @@
 document.addEventListener('DOMContentLoaded', () => {
-    const PAGE_LIMIT = 10;
+    const inBar = () => document.documentElement.dataset.theme === 'reflux';
+    const hand = document.getElementById('hand-controls');
+    const preview = document.getElementById('hand-preview');
+    const previous = document.getElementById('previous-hand');
+    const next = document.getElementById('next-hand');
+    const handSize = 5;
+    let handPage = 0;
+    let selectionTimer;
+    let selectedCard;
     const DEFAULT_RECIPE_IMAGE = '/uploads/cocktails/jiu.jpg';
     const DEFAULT_AVATAR = '/uploads/avatars/default-avatar.svg';
 
@@ -190,6 +198,89 @@ document.addEventListener('DOMContentLoaded', () => {
         targetColumn.appendChild(card);
     }
 
+    // Keep the same paged data for the desktop hand and the narrow-screen feed.
+    function drawHand() {
+        clearTimeout(selectionTimer);
+        selectedCard = null;
+        const offset = handPage * handSize;
+        const cards = state.recipes.slice(offset, offset + handSize);
+        hand.hidden = !cards.length;
+        if (cards.length) document.dispatchEvent(new Event('barDeal'));
+        previous.disabled = !handPage;
+        next.disabled = state.isEnd && offset + cards.length >= state.recipes.length;
+        recipesContainer.replaceChildren();
+        cards.forEach((recipe, index) => {
+            const link = document.createElement('a');
+            link.className = 'recipe-playing-card';
+            link.href = 'detail.html?id=' + encodeURIComponent(recipe.id);
+            const position = index - (cards.length - 1) / 2;
+            link.style.setProperty('--angle', position * 5 + 'deg');
+            link.style.setProperty('--rise', position ** 2 * 0.65 + 'vh');
+            link.style.setProperty('--delay', index * 55 + 'ms');
+            const rawAbv = recipe.estimatedAbv;
+            const abv = rawAbv == null || String(rawAbv).trim() === '' ? NaN : Number(rawAbv);
+            const validAbv = Number.isFinite(abv) && abv >= 0 && abv <= 100;
+            link.innerHTML = '<span></span><div class="card-art"></div><strong></strong>';
+            link.querySelector('span').textContent = validAbv ? Number(abv.toFixed(1)) + '%' : '—';
+            link.querySelector('strong').textContent = recipe.name;
+            const art = link.querySelector('.card-art');
+            const suits = ['♠', '♦', '♣', '♥', '✦'];
+            art.dataset.suit = suits[index];
+            art.innerHTML = '<svg aria-hidden="true" viewBox="0 0 100 120"><use href="/styles/drinks.svg#drink-' + index + '"/></svg>';
+            if (recipe.image && recipe.image !== DEFAULT_RECIPE_IMAGE) {
+                const image = new Image();
+                image.alt = '';
+                image.onerror = () => image.remove();
+                image.src = recipe.image;
+                art.append(image);
+            }
+            function highlight(event) {
+                // Display the middle card on deal without treating it as a user choice.
+                if (event && selectedCard !== link) {
+                    selectedCard = link;
+                    clearTimeout(selectionTimer);
+                    selectionTimer = setTimeout(() => {
+                        if (!link.isConnected || !inBar() || !validAbv) return;
+                        document.dispatchEvent(new CustomEvent('barSelection', { detail: { abv } }));
+                    }, 380);
+                }
+                recipesContainer.querySelector('.selected')?.classList.remove('selected');
+                link.classList.add('selected');
+                preview.querySelector('strong').textContent = recipe.name;
+                preview.querySelector('p').textContent = recipe.description || recipe.instructions || '查看配方详情';
+                preview.querySelector('small').textContent = [
+                    recipe.createdBy, '点赞 ' + (recipe.likeCount || 0), '收藏 ' + (recipe.favoriteCount || 0)
+                ].filter(Boolean).join('　·　');
+            }
+            link.addEventListener('pointerenter', highlight);
+            link.addEventListener('focus', highlight);
+            link.addEventListener('keydown', event => {
+                if (event.key === 'ArrowLeft') link.previousElementSibling?.focus();
+                if (event.key === 'ArrowRight') link.nextElementSibling?.focus();
+            });
+            recipesContainer.append(link);
+            if (index === Math.floor(cards.length / 2)) highlight();
+        });
+        if (cards.length) setFeedStatus('page', '第 ' + (handPage + 1) + ' 组');
+        else setFeedStatus('empty', '没有找到配方。');
+    }
+
+    previous.addEventListener('click', () => {
+        if (handPage && !state.isLoading) {
+            handPage--;
+            drawHand();
+        }
+    });
+    next.addEventListener('click', () => {
+        if (state.isLoading) return;
+        if ((handPage + 1) * handSize < state.recipes.length) {
+            handPage++;
+            drawHand();
+        } else if (!state.isEnd) {
+            loadNextPage();
+        }
+    });
+
     function appendRecipes(recipes) {
         const columns = ensureFeedColumns();
         recipes.forEach(recipe => {
@@ -222,7 +313,7 @@ document.addEventListener('DOMContentLoaded', () => {
         const encodedSearch = encodeURIComponent(state.activeSearch);
         const encodedSort = encodeURIComponent(state.activeSort);
         const response = await fetch(
-            `/api/recipes?page=${page}&limit=${PAGE_LIMIT}&search=${encodedSearch}&sort=${encodedSort}`
+            `/api/recipes?page=${page}&limit=${inBar() ? handSize : 10}&search=${encodedSearch}&sort=${encodedSort}`
         );
         if (!response.ok) {
             throw new Error(`HTTP error! status: ${response.status}`);
@@ -262,14 +353,20 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             state.recipes = state.recipes.concat(incoming);
-            appendRecipes(incoming);
 
             state.isEnd = state.currentPage >= state.totalPages || incoming.length === 0;
 
             if (loadingMessage) {
                 loadingMessage.hidden = true;
             }
-            updateFeedStateView();
+            if (inBar()) {
+                if (incoming.length) handPage = state.currentPage - 1;
+                drawHand();
+            } else {
+                appendRecipes(incoming);
+                state.isLoading = false;
+                updateFeedStateView();
+            }
         } catch (error) {
             if (requestId !== state.requestId) return;
             console.error('无法加载配方:', error);
@@ -291,6 +388,9 @@ document.addEventListener('DOMContentLoaded', () => {
             state.activeSort = sortSelect ? sortSelect.value : 'default';
         }
 
+        clearTimeout(selectionTimer);
+        hand.hidden = true;
+        handPage = 0;
         state.requestId += 1;
         state.recipes = [];
         state.currentPage = 0;
@@ -314,7 +414,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         feedObserver = new IntersectionObserver((entries) => {
             const shouldLoad = entries.some(entry => entry.isIntersecting);
-            if (shouldLoad) {
+            if (shouldLoad && !inBar()) {
                 loadNextPage();
             }
         }, {
@@ -330,7 +430,7 @@ document.addEventListener('DOMContentLoaded', () => {
             window.clearTimeout(resizeTimer);
             resizeTimer = window.setTimeout(() => {
                 const nextColumnCount = getColumnCount();
-                if (nextColumnCount !== state.columnCount && state.recipes.length > 0) {
+                if (!inBar() && nextColumnCount !== state.columnCount && state.recipes.length > 0) {
                     rerenderRecipes();
                 }
             }, 120);
@@ -354,6 +454,7 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     }
 
+    document.addEventListener('cybarThemeChanged', () => reloadFeed());
     setupControls();
     setupInfiniteScroll();
     setupResponsiveMasonry();

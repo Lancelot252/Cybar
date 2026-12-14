@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="170" height="170">
+  <filter id="ink"><feTurbulence baseFrequency=".82" numOctaves="3" stitchTiles="stitch"/></filter>
+  <path fill="white" filter="url(#ink)" opacity=".09" d="M0 0h170v170H0z"/>
+</svg>

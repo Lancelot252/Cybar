@@ -1,0 +1,37 @@
+@media (width < 1024px), (height < 560px) {
+    .reflux-only { display:none !important }
+}
+html[data-theme="reflux"] {
+    --text-inverse:#160611;
+    --font-heading: Georgia, "Songti SC", SimSun, serif;
+    --font-body: "Segoe UI", "Microsoft YaHei", sans-serif;
+    --bg-base:#10060e;
+    --bg-elev-1:#21101c;
+    --bg-elev-2:#361628;
+    --bg-panel:#21101cf5;
+    --text-primary:#fff5e8;
+    --text-secondary:#ecc9d5;
+    --text-muted:#c299ad;
+    --accent-primary:#ff659c;
+    --accent-secondary:#eb427c;
+    --accent-success:#69ded0;
+    --border-soft:#ac486d66;
+    --border-strong:#ff679dba;
+    --line-muted:#aa506b70;
+    --shadow-glow:0 0 24px #fd116633;
+    --focus-ring:0 0 0 3px #ff91b9;
+    --hero-gradient:linear-gradient(120deg,#170910,#381126 60%,#190917);
+    --page-gradient:radial-gradient(ellipse at 52% 0,#4b112a,transparent 68%),#10060e;
+    --radius-lg:10px;
+    --radius-md:6px;
+    --chart-1:#ff619f;
+    --chart-2:#6ddbd0;
+}
+html[data-theme="reflux"] header h1 {font:bold italic 2.3rem Georgia,serif}
+html[data-theme="reflux"] header h1 a {text-shadow:none}
+html[data-theme="reflux"] header h1 a::after {display:none}
+.theme-option[data-theme-option="reflux"] {background:linear-gradient(110deg,#200716,#8b1747)}
+@media (prefers-reduced-motion:no-preference) {
+    html[data-theme="reflux"] body:not(.page-home) main {animation:bar-enter .28s ease-out}
+    @keyframes bar-enter {from {opacity:0;translate:0 6px}}
+}

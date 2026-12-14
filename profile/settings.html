@@ -11,6 +11,9 @@
     <link rel="stylesheet" href="/styles/layout.css">
     <link rel="stylesheet" href="/style.css">
     <link rel="stylesheet" href="/profile/settings.css">
+    <link rel="stylesheet" href="/styles/venue.css">
+    <script defer src="/js/bar-player.js"></script>
+    <script defer src="/js/bar-sound.js"></script>
 </head>
 <body>
     <header>
@@ -36,6 +39,10 @@
                     <span class="theme-title">霓虹主题</span>
                     <span class="theme-meta">Neon</span>
                 </button>
+                <button type="button" class="theme-option reflux-only" data-theme-option="reflux" role="radio" aria-checked="false">
+                    <span class="theme-title">酒诡主题</span>
+                    <span class="theme-meta">桌面版 · 非官方同人</span>
+                </button>
             </div>
             <p id="theme-current" class="theme-current">当前主题：-</p>
             <p id="theme-feedback" class="theme-feedback" aria-live="polite"></p>
@@ -58,7 +65,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2025 Cybar<br>made by 252</p>
+        <p>Cybar · 252</p>
     </footer>
 
     <script src="/js/global.js"></script>

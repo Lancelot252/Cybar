@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <g id="drink-0" fill="none" stroke="#ffefd6" stroke-width="4" stroke-linejoin="round" transform="rotate(-13 50 60)">
+      <path d="M9 31H91L50 77ZM50 77v29m-22 0h44M62 51L82 9"/>
+      <path fill="#ffefd6" d="M28 46H72L50 70Z"/>
+      <circle fill="#150811" cx="66" cy="39" r="8"/>
+    </g>
+    <g id="drink-1" fill="#ffefd6" transform="rotate(18 50 60)">
+      <path d="M39 7h22v7H39zm2 10h18v25q0 6 9 11t8 16v38H24V69q0-11 9-16t8-11z"/>
+      <path fill="#160911" d="M29 65h42v30H29z"/>
+      <path d="M48 69h5v9h9v5h-9v9h-5v-9h-9v-5h9z"/>
+    </g>
+    <g id="drink-2" fill="none" stroke="#ffefd6" stroke-width="4" transform="rotate(-10 50 60)">
+      <path d="M19 16h62l4 32Q86 72 50 76Q14 72 15 48ZM50 76v30m-24 0h48"/>
+      <path fill="#ffefd6" d="M22 43q14-9 28 0t28 0Q81 68 50 69Q19 68 22 43Z"/>
+    </g>
+    <g id="drink-3" stroke="#ffefd6" stroke-width="4" fill="none" transform="rotate(12 50 60)">
+      <path d="M13 42H87L79 102H21Z M19 91h62"/>
+      <path fill="#ffefd6" d="M25 60l20-8 8 21-20 8zm30 3 16-7 8 21-16 6z"/>
+      <circle cx="46" cy="23" r="12"/><path d="M46 21L66 6"/>
+    </g>
+    <g id="drink-4" stroke="#ffefd6" fill="none" stroke-width="4" transform="rotate(-12 50 60)">
+      <path d="M26 30H74L69 104H31ZM52 67L64 9h22"/>
+      <path fill="#ffefd6" d="M34 59q8-10 16-4t16 0l-3 41H37Z"/>
+      <path d="M27 13a17 17 0 1 0 0 34z"/>
+    </g>
+  </defs>
+</svg>

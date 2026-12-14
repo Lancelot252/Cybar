@@ -1,0 +1,129 @@
+html[data-theme="reflux"] body:not(.page-home) {
+    & #recipes-list {
+        background:none;
+        border:none;
+        box-shadow:none;
+        padding:0;
+        margin:0;
+    }
+    & #recipes-list h2 {margin-bottom:2vh}
+    & #search-bar {
+        display:flex;
+        align-items:center;
+        gap:20px;
+        margin:0 auto;
+        max-width:920px;
+        padding:12px;
+        background:#10080df2;
+        border:1px solid #c4a3a6;
+    }
+    & .search-row:first-child {flex:1}
+    & .sort-row {grid-template-columns:auto 145px;margin:0}
+    & #search-button {min-width:85px}
+    & #recipes-container {
+        display:flex;
+        justify-content:center;
+        gap:0;
+        margin:clamp(44px,7vh,90px) auto 4vh;
+        perspective:1100px;
+    }
+    & .recipe-playing-card {
+        width:18%;
+        max-width:265px;
+        height:clamp(198px,30vh,370px);
+        display:grid;
+        grid-template-rows:auto minmax(0,1fr) auto;
+        background:var(--grain),radial-gradient(ellipse,#ee2a46,#8d0d27);
+        color:#fff5dd;
+        border:5px solid currentColor;
+        outline:2px solid #12060c;
+        box-shadow:inset 0 0 0 3px #190912,0 15px 15px #090006aa;
+        border-radius:9px;
+        text-decoration:none;
+        padding:12px;
+        transform-origin:50% 95%;
+        transform:translateY(var(--rise)) rotate(var(--angle));
+        transition:transform .22s cubic-bezier(.19,.85,.42,1.25),box-shadow .22s;
+        animation:deal .42s var(--delay) backwards;
+    }
+    & .recipe-playing-card:not(:first-child) {margin-left:-1.1%}
+    & .recipe-playing-card:nth-child(even) {background:var(--grain),radial-gradient(ellipse,#461324,#100810)}
+    & .recipe-playing-card.selected {
+        transform:translateY(-3.6vh) rotate(0);
+        box-shadow:inset 0 0 0 3px #18090c,0 0 24px #ff286eaa;
+        z-index:1;
+    }
+    & .recipe-playing-card:focus-visible {outline:3px solid var(--sea)}
+    & .recipe-playing-card:active {transform:translateY(-4vh) scale(1.04)}
+    & .recipe-playing-card span {font:bold italic clamp(18px,1.65vw,30px) Georgia}
+    & .card-art {
+        display:grid;
+        place-items:center;
+        position:relative;
+        margin:5px;
+        overflow:hidden;
+    }
+    & .card-art svg {width:100%;height:100%;filter:drop-shadow(3px 4px 0 #130610)}
+    & .card-art::before {
+        content:attr(data-suit);
+        position:absolute;right:3px;bottom:0;font:25px/1 Georgia;
+        text-shadow:4px 5px #12050b;
+        rotate:-12deg;
+    }
+    & .card-art img {position:absolute;width:100%;height:100%;object-fit:cover;border:2px solid var(--ivory)}
+    & .recipe-playing-card strong {
+        overflow:hidden;
+        text-overflow:ellipsis;
+        white-space:nowrap;
+        font:bold clamp(16px,1.4vw,27px) var(--font-heading);
+        background:#0f080c;
+        text-align:center;
+        padding:.35em .5em;
+        clip-path:var(--swash);
+    }
+    & #hand-controls:not([hidden]) {
+        display:grid;
+        grid-template-columns:55px minmax(0,720px) 55px;
+        align-items:center;
+        justify-content:center;
+        gap:1.6vw;
+    }
+    & #hand-controls button {
+        font:38px/1 Georgia;
+        background:var(--ink);
+        color:var(--ivory);
+        border:1px solid;
+        padding:4px;
+        border-radius:2px;
+    }
+    & #hand-controls button:enabled:hover {background:var(--rose);color:var(--ink)}
+    & #hand-preview {
+        text-align:center;
+        background:var(--grain),#10090ef5;
+        border:1px solid #d7c5ae;
+        padding:14px 24px;
+        box-shadow:0 8px 24px #000a;
+        overflow-wrap:anywhere;
+    }
+    & #hand-preview strong {
+        display:inline-block;
+        background:var(--sea);
+        clip-path:var(--swash);
+        color:#08110f;
+        padding:.25em 2em;
+        font:bold 1.25rem var(--font-heading);
+    }
+    & #hand-preview p {
+        margin:8px 0;
+        overflow:hidden;
+        display:-webkit-box;
+        -webkit-box-orient:vertical;
+        -webkit-line-clamp:2;
+    }
+    & #hand-preview small {color:var(--text-secondary)}
+    & #pagination-controls {margin:8px 0 0;text-align:center}
+    & .feed-status {border:0;background:none;padding:0}
+}
+@keyframes deal {
+    from {opacity:0; transform:translateY(9vh) rotate(-14deg) rotateY(65deg)}
+}

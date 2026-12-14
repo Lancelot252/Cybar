@@ -5,10 +5,17 @@ document.addEventListener('DOMContentLoaded', () => {
     const ingredientsContainer = document.getElementById('ingredients-container');
     const addIngredientBtn = document.getElementById('add-ingredient-btn');
 
+    function clearResult() {
+        finalAbvSpan.textContent = '—';
+        document.getElementById('total-volume').textContent = '—';
+    }
+    form.addEventListener('input', clearResult);
+
     let ingredientCount = 1; // Start with 1 ingredient
 
     // --- Function to add a new ingredient row ---
     const addIngredientRow = () => {
+        clearResult();
         ingredientCount++;
         const newGroup = document.createElement('div');
         newGroup.classList.add('ingredient-group');
@@ -39,6 +46,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const removeIngredientRow = (groupElement) => {
         // Don't remove the very first ingredient group
         if (ingredientsContainer.children.length > 1) {
+            clearResult();
             groupElement.remove();
             // Renumber remaining ingredients (optional but good UX)
             renumberIngredients();
@@ -71,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (form) {
         form.addEventListener('submit', (event) => {
             event.preventDefault();
-            resultDiv.hidden = true; // Hide previous result
+            clearResult();
 
             let totalVolume = 0;
             let totalAlcoholVolume = 0;
@@ -119,8 +127,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
             const finalAbv = (totalAlcoholVolume / totalVolume) * 100;
 
+            document.dispatchEvent(new Event('barResult'));
             finalAbvSpan.textContent = finalAbv.toFixed(2); // Display with 2 decimal places
-            resultDiv.hidden = false; // Show result section
+            document.getElementById('total-volume').textContent = Number(totalVolume.toFixed(2));
+            if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                resultDiv.animate([{ scale: .95, opacity: .6 }, { scale: 1, opacity: 1 }], { duration: 260 });
+            } // Show result section
         });
     }
 

@@ -20,7 +20,7 @@ function initSettingsPage() {
     }
 
     function themeLabel(theme) {
-        return '霓虹主题';
+        return theme === 'reflux' ? '酒诡主题' : '霓虹主题';
     }
 
     function renderActive(theme) {
@@ -46,6 +46,7 @@ function initSettingsPage() {
         const detail = event.detail || {};
         const theme = detail.theme || window.CybarTheme.getTheme();
         renderActive(theme);
+        if (detail.viewport) { feedbackEl.textContent = ''; return; }
 
         if (detail.persisted === false) {
             feedbackEl.textContent = '主题已应用，但本地存储不可用，仅本次会话有效。';

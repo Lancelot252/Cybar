@@ -11,6 +11,10 @@
     <title>鸡尾酒配方 - Cybar</title>
     <link rel="stylesheet" href="../style.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="/styles/venue.css">
+    <link rel="stylesheet" href="/styles/hand.css">
+    <script defer src="/js/bar-player.js"></script>
+    <script defer src="/js/bar-sound.js"></script>
 </head>
 <body>
     <header>
@@ -23,16 +27,16 @@
 
     <main>
         <section id="recipes-list" class="ui-section">
-            <h2>经典配方</h2>
+            <h2>全部配方</h2>
             <div id="search-bar" class="recipe-search-bar">
                 <div class="search-row">
-                    <input type="text" id="search-input" placeholder="请输入关键字（如配方名称或原料）">
+                    <input type="text" id="search-input" aria-label="搜索配方名称或原料" placeholder="搜索配方名称或原料">
                     <button id="search-button" class="btn--primary" type="button">搜索</button>
                 </div>
                 <div class="search-row sort-row">
-                    <label for="sort-select">排序方式：</label>
+                    <label for="sort-select">排序</label>
                     <select id="sort-select">
-                        <option value="default">默认排序（按创建时间）</option>
+                        <option value="default">最新创建</option>
                         <option value="likes">按点赞数排序</option>
                         <option value="favorites">按收藏数排序</option>
                         <option value="name">按名称排序</option>
@@ -41,6 +45,15 @@
                 <!-- 原料筛选功能已移除 -->
             </div>
             <div id="recipes-container" class="masonry-feed" aria-live="polite"></div>
+            <div id="hand-controls" hidden>
+                <button type="button" id="previous-hand" aria-label="上一组">‹</button>
+                <div id="hand-preview" aria-live="polite">
+                    <strong></strong>
+                    <p></p>
+                    <small></small>
+                </div>
+                <button type="button" id="next-hand" aria-label="下一组">›</button>
+            </div>
             <div id="loading-message" class="recipe-loading-message">正在加载配方...</div>
             <div id="pagination-controls" class="feed-status-area" aria-live="polite"></div>
             <div id="feed-sentinel" aria-hidden="true"></div>
@@ -48,7 +61,7 @@
     </main>
 
     <footer>
-        <p>&copy; 2025 Cybar<br>made by 252</p>
+        <p>Cybar · 252</p>
     </footer>
 
     <!-- 引用 JS 文件 -->

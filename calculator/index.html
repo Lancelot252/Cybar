@@ -10,6 +10,9 @@
     <link rel="stylesheet" href="/styles/layout.css">
     <title>酒精度计算器 - Cybar</title>
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="/styles/venue.css">
+    <script defer src="/js/bar-player.js"></script>
+    <script defer src="/js/bar-sound.js"></script>
 </head>
 <body>
     <header>
@@ -20,9 +23,9 @@
         </div>
     </header>
 
-    <main>
+    <main class="mixing-table">
         <section id="calculator" class="ui-section">
-            <h2>输入成分计算最终酒精度</h2>
+            <h2>酒精度计算</h2>
             <form id="abv-form">
                 <!-- Container for dynamic ingredient inputs -->
                 <div id="ingredients-container">
@@ -45,19 +48,20 @@
 
                 <div class="ui-actions">
                     <button type="button" id="add-ingredient-btn" class="btn--secondary">添加成分</button>
-                    <button type="submit" id="calculate-btn" class="btn--primary">计算 ABV</button>
+                    <button type="submit" id="calculate-btn" class="btn--primary">计算</button>
                 </div>
             </form>
         </section>
 
-        <section id="result" class="ui-section" hidden>
-            <h3>计算结果:</h3>
-            <p>最终酒精度 (ABV): <strong id="final-abv"></strong> %</p>
+        <section id="result" class="ui-section" aria-live="polite">
+            <h3>最终酒精度</h3>
+            <p><strong id="final-abv">—</strong> %</p>
+            <p>总量　<span id="total-volume">—</span> ml</p>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 Cybar<br>made by 252</p>
+        <p>Cybar · 252</p>
     </footer>
 
     <!-- Add specific JS for this page if needed -->

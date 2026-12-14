@@ -1,0 +1,194 @@
+.bar-board,.bar-credit,#home-recommendations-list[hidden] {display:none}
+.page-home .skin-toggle {
+    font:inherit;
+    padding:.25em .7em;
+    background:none;
+    color:var(--text-secondary);
+    border:1px solid var(--border-soft);
+    border-radius:4px;
+    min-height:0;
+    margin:0;
+}
+html[data-theme="reflux"] .page-home {
+    --brush:polygon(2% 9%,37% 4%,32% 0,94% 4%,90% 8%,100% 12%,97% 21%,99% 34%,96% 41%,99% 64%,96% 74%,100% 85%,91% 87%,96% 95%,61% 93%,67% 98%,1% 96%,5% 86%,0 83%,3% 66%,1% 57%,4% 36%,0 23%,8% 19%);
+    background:#080207 url(bar.webp) center / min(100vw,186vh) 100vh no-repeat;
+    font-family:var(--font-heading);
+    height:100vh;
+    & header {
+        position:absolute;
+        background:none;
+        border:0;
+        box-shadow:none;
+        backdrop-filter:none;
+        padding:2vh 3vw;
+    }
+    & header h1 {font-size:4.4vh}
+    & #user-status {font:600 2.3vh var(--font-heading);gap:.5em}
+    & #home-recommendations-page {
+        display:block;
+        width:100%;
+        max-width:none;
+        margin:0;
+        padding:0;
+        position:relative;
+        height:100%;
+    }
+    & .ui-section,& footer {
+        border:0;
+        box-shadow:none;
+        padding:0;
+        margin:0;
+        background:none;
+    }
+    & .home-hero {position:absolute;left:5%;top:30%}
+    & .home-hero :is(p,.ui-actions),& footer p {display:none}
+    & .home-hero h2 {
+        font:bold min(2.4vw,4.1vh) var(--font-heading);
+        color:var(--text-primary);
+        margin:0;
+        border:0;
+        padding:0;
+    }
+    & .home-hero h2::after {
+        content:"";
+        display:block;
+        margin-top:1vh;
+        background:#ff1564;
+        height:1.4vh;
+        clip-path:var(--brush);
+        transform:rotate(-3deg);
+    }
+    & footer {position:absolute;bottom:1vh;left:2vw;width:auto}
+    & .bar-credit {display:block;color:#c198aa;font:12px var(--font-body)}
+    & #home-recommendations-section {
+        position:absolute;
+        inset:69% 0 0;
+        text-align:center;
+    }
+    & #home-recommendations-status {margin:10vh auto;width:fit-content}
+    & #home-recommendations-list {display:flex;justify-content:center}
+    & #home-recommendations-list[hidden] {display:none}
+}
+.bar-board {
+    position:absolute;
+    right:4.5%;
+    top:26%;
+    width:min(18.5vw,34vh);
+    padding:2vh 1.2vw;
+    background:linear-gradient(112deg,#160712,#030103 70%);
+    border:3px double #741535;
+    box-shadow:5px 7px #020102, inset 0 0 20px #580e2166;
+    transform:perspective(60vh) rotateY(-9deg) rotate(-1deg);
+    transition:transform .3s;
+}
+[data-theme="reflux"] .bar-board {display:block}
+.bar-board:is(:hover,:focus-within) {transform:perspective(60vh) rotateY(0) scale(1.03)}
+.bar-board::before,.bar-board::after {
+    content:"";position:absolute;top:28%;height:56%;width:8px;
+    background:#c71655;left:-4px;clip-path:var(--brush)
+}
+.bar-board::after {left:auto;right:-4px;background:#168e81}
+.bar-bunny {position:absolute;width:47%;left:26%;bottom:93%}
+.bar-bunny g {filter:drop-shadow(0 0 5px #fa20ac)}
+.bar-board :is(a,button) {
+    display:flex;align-items:center;justify-content:center;gap:.55em;
+    font:bold min(2vw,3.5vh) var(--font-heading);
+    text-decoration:none;color:#fff6eb;
+    height:9vh;
+    border-bottom:2px solid #f6e6d7;
+    transition:color .18s,translate .18s;
+}
+.bar-board a:is(:hover,:focus-visible) {color:#ff73a6;translate:4px}
+.bar-board :is(a,button) svg {width:1.2em;fill:none;stroke:currentColor;stroke-width:1.7}
+.bar-board #bar-refresh {
+    background:#ff2468;color:#100409;clip-path:var(--brush);
+    height:7.5vh;min-height:0;width:100%;border:none;margin:2vh 0 0;padding:0;
+}
+#bar-refresh:is(:hover,:focus-visible) {background:#ff91b6}
+#bar-refresh:disabled svg {animation:spin .6s linear infinite}
+#bar-refresh svg {stroke-width:3}
+.drink {
+    position:relative;
+    width:19vw;
+    --drink:#ff669d;
+    color:var(--drink);
+    text-decoration:none;
+    transform-origin:50% 16.5vh;
+    animation:serve .45s cubic-bezier(.2,.75,.35,1.25) backwards;
+}
+.drink[data-glass="blue"] {--drink:#39ebf3;animation-delay:.08s}
+.drink[data-glass="amber"] {--drink:#ff9f24;animation-delay:.16s}
+.drink svg {
+    height:16.5vh;
+    display:block;
+    margin:auto;
+    overflow:visible;
+    filter:drop-shadow(0 6px 8px color-mix(in srgb,currentColor 55%,transparent));
+    transition:transform .24s;
+}
+.drink::after {
+    content:"";display:block;position:absolute;top:16.5vh;left:50%;translate:-50%;width:9vh;height:1.7vh;
+    background:currentColor;filter:blur(7px);opacity:.64;border-radius:50%;
+}
+.drink strong,.drink em {
+    position:relative;z-index:1;display:block;color:#fff6e5;font:bold min(2vw,3.5vh)/1.35 var(--font-heading);
+    overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:0 6px;
+}
+.drink strong {margin-top:2.1vh}
+.drink em {font:italic 2.6vh Georgia}
+.drink:is(:hover,:focus-visible) {color:var(--drink)}
+.drink:is(:hover,:focus-visible) strong {color:currentColor}
+.drink:is(:hover,:focus-visible) svg {transform:translateY(-1.6vh) scale(1.08)}
+.drink:is(:hover,:focus-visible) .liquid {transform-origin:center;transform-box:fill-box;animation:wave .85s ease-in-out infinite alternate}
+.drink:active svg {transform:translateY(-3vh) rotate(7deg)}
+.drink-info {
+    position:absolute;
+    left:50%;
+    bottom:calc(100% + 3vh);
+    width:max-content;
+    max-width:22vw;
+    translate:-50% 8px;
+    padding:10px 18px;
+    background:#100810f7;
+    color:var(--ivory);
+    font:600 16px/1.5 var(--font-heading);
+    border-bottom:3px solid var(--drink);
+    opacity:0;
+    pointer-events:none;
+    overflow-wrap:anywhere;
+    transition:opacity .16s,translate .16s;
+}
+.drink:is(:hover,:focus-visible) .drink-info {opacity:1;translate:-50% 0}
+.pour {transform-origin:60px 44px}
+.shuffling .drink, .dealt .drink {animation:none}
+.shuffling .drink :is(strong,em,.drink-info) {opacity:0;transition:opacity 90ms}
+.shuffling .drink svg {filter:drop-shadow(0 5px 7px currentColor)}
+.dealt:not(.shuffling) .drink :is(strong,em) {animation:reveal-label .22s ease-out}
+.dealt:not(.shuffling) .pour {animation:settle .38s ease-out}
+@keyframes reveal-label {from {opacity:0;translate:0 6px}}
+@keyframes settle {
+    0%,100% {transform:rotate(0)}
+    22% {transform:rotate(-5deg)}
+    48% {transform:rotate(2.5deg)}
+    72% {transform:rotate(-1deg)}
+}
+@keyframes wave {from {rotate:-4deg} to {rotate:4deg}}
+@keyframes serve {from {opacity:0;translate:0 1vh;rotate:-3deg}}
+@keyframes spin {to {rotate:360deg}}
+@media(prefers-reduced-motion:reduce) {
+    .page-home *, .page-home *::after {animation:none!important;transition:none!important}
+}
+
+#bar-stage {
+    position:absolute;
+    inset:0;
+    background:#080207 url(empty-bar.webp) center / min(100vw,186vh) 100vh no-repeat;
+    pointer-events:none;
+}
+#bar-stage canvas {
+    display:block;
+    margin:auto;
+    width:min(60vw,111.6vh);
+    height:74vh;
+    filter:brightness(1.22) saturate(1.18);
+}

@@ -9,13 +9,19 @@
     <link rel="stylesheet" href="/styles/theme-neon.css">
     <link rel="stylesheet" href="/styles/components.css">
     <link rel="stylesheet" href="/styles/layout.css">
+    <link rel="stylesheet" href="/styles/bar.css">
     <title>Cybar - 推荐首页</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/styles/venue.css">
+    <script defer src="/js/bar-player.js"></script>
+    <script defer src="/js/bar-sound.js"></script>
 </head>
 
 <body class="page-home page-recommendations">
+    <div id="bar-stage" hidden aria-hidden="true"><canvas width="900" height="660"></canvas></div>
     <header>
         <h1><a href="/">Cybar</a></h1>
+        <button class="reflux-only skin-toggle" type="button" aria-label="切换主题"></button>
         <div id="user-status">
             <!-- Status will be loaded here by global.js -->
             <a href="/auth/login/">登录</a> | <a href="/auth/register/">注册</a>
@@ -23,6 +29,16 @@
     </header>
 
     <main id="home-recommendations-page">
+        <nav class="bar-board" aria-label="吧台功能">
+            <svg class="bar-bunny" viewBox="0 0 150 100" aria-hidden="true">
+                <path fill="#09040b" stroke="#852056" d="M39 69Q25 96 6 80Q-3 71 24 42Q48 12 65 30Q76 26 87 30Q112 10 143 61Q159 92 129 85L113 70Q116 94 99 87H50Q35 89 39 69Z"/>
+                <g fill="#ff5bcf"><ellipse cx="60" cy="61" rx="5" ry="7"/><ellipse cx="89" cy="62" rx="5" ry="7"/></g>
+                <path d="M39 95Q31 74 45 75T53 94M99 95Q92 73 105 74T113 96" fill="#120813" stroke="#68214a"/>
+            </svg>
+            <a href="/recipes/"><svg viewBox="0 0 24 24"><path d="M12 5Q6 2 1 5V21Q6 18 12 21Q18 18 23 21V5Q18 2 12 5V21M4 9h5m-5 4h5m6-4h5m-5 4h5"/></svg>全部配方</a>
+            <a href="/calculator/"><svg viewBox="0 0 24 24"><rect x="4" y="1" width="16" height="22" rx="2"/><path d="M7 5h10v4H7ZM7 13h2m2 0h2m2 0h2M7 17h2m2 0h2m2 0h2"/></svg>计算酒精度</a>
+            <button id="bar-refresh" type="button"><svg viewBox="0 0 24 24"><path d="M1 6H6L17 18H22M1 18H6L10 14M14 10L17 6H22M19 3L22 6L19 9M19 15L22 18L19 21"/></svg>换一批</button>
+        </nav>
         <section class="home-hero ui-section">
             <h2>今日推荐</h2>
             <p>基于你的偏好、全站热度与随机探索，为你推送值得一试的配方。</p>
@@ -33,13 +49,14 @@
         </section>
 
         <section id="home-recommendations-section" class="ui-section">
-            <div id="home-recommendations-status" class="state-loading">正在加载推荐...</div>
+            <div id="home-recommendations-status" role="status" class="state-loading">正在加载推荐...</div>
             <div id="home-recommendations-list" class="home-recommendations-grid" hidden></div>
         </section>
     </main>
 
     <footer>
-        <p>&copy; 2025 Cybar<br>made by 252</p>
+        <small class="bar-credit">《酒鬼女神的酒诡》非官方同人主题</small>
+        <p>Cybar · 252</p>
     </footer>
 
     <!-- global.js needs to check login status and show elements like .profile-link if logged in -->

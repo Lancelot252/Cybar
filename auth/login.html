@@ -10,13 +10,14 @@
     <link rel="stylesheet" href="/styles/layout.css">
     <title>登录 - Cybar</title>
     <link rel="stylesheet" href="/style.css">
+    <link rel="stylesheet" href="/styles/venue.css">
+    <script defer src="/js/bar-player.js"></script>
+    <script defer src="/js/bar-sound.js"></script>
 </head>
 <body class="auth-page">
     <header>
         <h1><a href="/">Cybar</a></h1>
-        <nav>
-            <!-- Add navigation links if needed -->
-        </nav>
+        <a class="back-link" href="/">返回吧台</a>
     </header>
     <main class="auth-shell">
         <section class="auth-card ui-section">
@@ -25,11 +26,11 @@
             </div>
             <form id="login-form">
                 <div>
-                <label for="username">用户名:</label>
+                <label for="username">用户名</label>
                 <input type="text" id="username" name="username" required>
                 </div>
                 <div>
-                <label for="password">密码:</label>
+                <label for="password">密码</label>
                 <input type="password" id="password" name="password" required>
                 </div>
                 <div class="ui-actions">
@@ -37,11 +38,11 @@
                 </div>
             </form>
             <p id="login-message" class="message" hidden></p>
-            <p>还没有账户? <a href="/auth/register/">立即注册</a></p>
+            <p>还没有账户？ <a href="/auth/register/">立即注册</a></p>
         </section>
     </main>
     <footer>
-        <p>&copy; 2025 Cybar<br>made by 252</p>
+        <p>Cybar · 252</p>
     </footer>
     <script src="/auth/auth.js"></script>
 </body>

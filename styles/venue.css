@@ -1,0 +1,298 @@
+/* Direct navigation is shared by both themes. */
+.site-navigation {
+    display:flex;
+    gap:8px;
+    padding:10px 3vw;
+    overflow:auto;
+    background:var(--bg-elev-1);
+}
+.site-navigation a:not([hidden]) {
+    display:flex;
+    align-items:center;
+    gap:.6em;
+    padding:.5em 1em;
+    text-decoration:none;
+    white-space:nowrap;
+    color:var(--text-primary);
+}
+.site-navigation a span {color:inherit;font:inherit}
+.site-navigation svg {width:1.35em;fill:none;stroke:currentColor;stroke-width:1.65}
+.site-navigation a[aria-current] {color:var(--accent-primary)}
+#user-status {gap:.6em}
+#user-status .logout-link {
+    color:var(--text-secondary);
+    background:transparent;
+    box-shadow:none;
+    border:none;
+    margin:0;
+    padding:.4em;
+    font:inherit;
+}
+#user-status .logout-link:hover {color:var(--accent-primary)}
+@media(max-width:700px) {
+    .site-navigation {padding:4px 8px;gap:0}
+    .site-navigation a:not([hidden]) {padding:10px;font-size:14px}
+    .site-navigation svg {display:none}
+    .user-chip {max-width:34vw}
+}
+
+html[data-theme="reflux"] {
+    --paper:#130c11;
+    --ink:#090509;
+    --rose:#ff2169;
+    --ivory:#fff3df;
+    --sea:#44dcc0;
+    --radius-sm:2px;
+    --radius-md:3px;
+    --radius-lg:4px;
+    --swash:polygon(3% 8%,30% 2%,26% 6%,96% 0,93% 6%,100% 8%,97% 19%,99% 26%,97% 42%,100% 46%,98% 72%,100% 79%,96% 81%,99% 93%,74% 95%,77% 99%,3% 96%,7% 90%,0 89%,2% 75%,0 54%,4% 47%,0 40%,2% 24%,0 18%,7% 12%);
+    --tear:polygon(0 3%,32% 2%,31% 0,68% 4%,70% 1%,93% 9%,100% 18%,97% 47%,99% 50%,93% 94%,74% 92%,75% 95%,44% 98%,42% 94%,0 100%);
+    --grain:url("grain.svg");
+    --rail:clamp(180px,18vw,300px);
+}
+[data-theme="reflux"] .page-home .site-navigation {
+    position:absolute;
+    left:4vw;
+    top:43vh;
+    display:grid;
+    padding:0;
+    background:none;
+    z-index:3;
+}
+[data-theme="reflux"] .page-home .site-navigation a:not([data-page="custom"],[data-page="admin"]) {display:none}
+[data-theme="reflux"] .page-home .site-navigation a:hover {color:var(--accent-primary)}
+[data-theme="reflux"] body:not(.page-home) {
+    background:var(--ink);
+    isolation:isolate;
+    &::before {
+        background:linear-gradient(#06010788,#10030ac9),url(empty-bar.webp) center / cover;
+        filter:blur(5px);
+    }
+    & header {
+        position:relative;
+        background:none;
+        border:0;
+        box-shadow:none;
+        backdrop-filter:none;
+        padding:18px 3vw;
+    }
+    & #user-status {font:bold 1.1rem var(--font-heading);gap:1em}
+    & .user-chip {border:0;background:none}
+    & footer {background:none;border:0;padding:12px;color:var(--text-muted)}
+    & .site-navigation {
+        position:fixed;
+        top:55%;
+        translate:0 -50%;
+        width:var(--rail);
+        flex-direction:column;
+        gap:1.3vh;
+        padding:0;
+        background:none;
+        z-index:5;
+    }
+    & .site-navigation a:not([hidden]) {
+        font:700 clamp(17px,1.55vw,26px) var(--font-heading);
+        padding:0 0 0 2.2vw;
+        height:clamp(42px,8.3vh,94px);
+        position:relative;
+        width:97%;
+        clip-path:var(--tear);
+        background:#e3cbb8;
+        transition:width .18s, color .18s;
+    }
+    & .site-navigation a::before {
+        content:"";position:absolute;inset:1.5px;
+        clip-path:inherit;z-index:-1;
+        background:var(--grain),var(--ink);
+    }
+    & .site-navigation a:is([aria-current],:hover,:focus-visible) {
+        width:100%;color:#100509;clip-path:var(--swash);background:var(--rose);
+    }
+    & .site-navigation a:is([aria-current],:hover,:focus-visible)::before {background:var(--grain)}
+    & main, & main#settings-page, & main#profile-content.profile-page {
+        width:calc(100% - var(--rail) - 6vw);
+        margin:2vh 3vw 2vh auto;
+        max-width:1500px;
+        padding:0;
+        flex:none;
+    }
+    & main > section:not([hidden],.profile-stats-grid,.profile-heading),
+    & .workflow, & .live-preview, & main.mixing-table {
+        background:var(--grain),linear-gradient(120deg,#180e15fa,#090609f7);
+        border:1px solid #dacbb8b3;
+        border-radius:3px 10px 3px 7px;
+        box-shadow:-8px 0 0 -5px var(--rose),8px 0 0 -5px var(--sea),0 15px 50px #0009;
+    }
+    & :is(h2,h3,.tab-button,.step-heading,.step-track,.btn) {font-family:var(--font-heading)}
+    & :is(.auth-brand,.settings-header,.profile-heading,#admin-dashboard,#recipes-list,#calculator) > h2 {
+        width:fit-content;
+        margin:0 auto 1.6rem;
+        text-align:center;
+        font:bold clamp(28px,3vw,52px)/1.15 var(--font-heading);
+        border:0;
+        padding:0;
+    }
+    & :is(.auth-brand,.settings-header,.profile-heading,#admin-dashboard,#recipes-list,#calculator) > h2::after {
+        content:"";display:block;margin:.22em auto 0;width:105%;height:.19em;
+        background:var(--rose);clip-path:var(--swash);rotate:-1deg;
+    }
+    & :is(input:not([type="checkbox"],[type="radio"],[type="file"]),select,textarea) {
+        border:1px solid #a0828066;
+        border-bottom:2px solid #eddec5;
+        background:#140e13;
+        color:var(--ivory);
+        border-radius:2px;
+    }
+    & :is(input,select,textarea):focus {border-color:var(--rose)}
+    & :is(.btn--primary,button.primary,.tab-button.active,.category-tabs button.active,.theme-option.is-active) {
+        color:#12040b;
+        background:var(--grain),var(--rose);
+        border:none;
+        box-shadow:none;
+        clip-path:var(--swash);
+        font-weight:800;
+    }
+    & :is(.btn--primary,button.primary,.tab-button.active):is(:hover,:focus-visible) {background-color:#ff77a4}
+    & :is(.btn--secondary,.btn--ghost,button.secondary,.back-link) {
+        background:#0c070c;
+        color:var(--ivory);
+        border:1px solid #e9dbc9;
+        border-radius:3px;
+        text-decoration:none;
+        padding:10px 18px;
+    }
+    & :is(.btn--secondary,.btn--ghost,button.secondary,.back-link):hover {color:var(--sea);border-color:var(--sea)}
+    & .auth-brand {border:0;padding:0}
+    & .auth-card form {background:none;padding:0;border:0}
+    & .auth-card {padding:clamp(30px,3vw,60px)}
+    & .auth-card p {margin:0;text-align:center}
+    & .auth-card label {display:block;margin-bottom:6px}
+    & .auth-card form button {font:bold 1.4rem var(--font-heading);margin-top:15px}
+    & main.auth-shell {max-width:460px;margin:auto 9vw auto auto}
+    & main.mixing-table {
+        max-width:1250px;
+        display:grid;
+        grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);
+        align-items:center;
+        gap:3vw;
+        padding:3vw;
+        margin-block:auto;
+    }
+    & #calculator {padding:0;margin:0;background:none;box-shadow:none;border:none}
+    & #calculator .ui-actions {justify-content:stretch;margin-top:2rem}
+    & #calculator .ui-actions button {flex:1;font:bold 1.3rem var(--font-heading)}
+    & #calculator hr {display:none}
+    & #calculator label {display:block;margin-bottom:8px;color:var(--text-secondary)}
+    & #result {margin:0;background:#080508;text-align:center;font-family:var(--font-heading);overflow-wrap:anywhere}
+    & #result h3 {color:var(--text-secondary)}
+    & #result p {font-size:1.5rem;margin:0}
+    & #result strong {font:bold italic 4.1vw Georgia}
+    & #result strong {color:var(--ivory)}
+    & #result p:last-child {border-top:1px solid #eddccb;margin-top:15px;padding-top:15px}
+    & .profile-heading {text-align:center;border:none;background:none;box-shadow:none;padding:0}
+    & :is(.profile-subtitle,.welcome-meta,.action-note) {display:none}
+    & .profile-stats-grid {background:none;border:none;box-shadow:none;padding:0;gap:1.4vw}
+    & .stat-card {background:var(--grain),#090508;border:1px solid #b9938b;border-radius:0}
+    & .stat-value {font:bold italic 2.3rem Georgia;color:var(--ivory)}
+    & .theme-options {grid-template-columns:1fr 1fr;margin-top:20px}
+    & .settings-placeholder {display:none}
+    & .settings-header .profile-back-link {justify-self:center}
+    & .theme-option {min-height:110px;text-align:center}
+    & .theme-option.is-active :is(.theme-title,.theme-meta) {color:#240c15}
+    & .settings-header {text-align:center}
+    & #admin-dashboard {grid-template-columns:minmax(0,1fr)}
+    & #admin-dashboard > h2 {display:block}
+    & #admin-dashboard .chart-container {margin-inline:auto}
+    & #stats-section ul {display:flex;gap:3em;font:bold 1.3rem var(--font-heading)}
+    & #stats-section li span {color:var(--sea)}
+    & .admin-section {background:#0b070ac9;border:1px solid #9a6474;padding:20px}
+    & .admin-section h3 {border-left:5px solid var(--rose);padding-left:12px}
+    & :is(.batch-toolbar,th,.comment-filter-bar) {background:#2b1221}
+    & .recipe-content > h2 {color:var(--ivory);border-bottom:2px solid var(--rose);font-size:2.2rem}
+    & .recipe-main-image {max-height:36vh;object-fit:contain;background:var(--ink)}
+    & .recipe-image-wrap {border:4px double #dcc7aa;rotate:-1deg;border-radius:3px}
+    & .recipe-section-title {border-left:4px solid var(--rose);padding-left:10px}
+    & .ai-analysis-header {background:linear-gradient(110deg,#491329,#150b13)}
+    & .recipe-summary {background:#0b060ab0}
+    & .creator-layout {grid-template-columns:minmax(0,1fr) minmax(245px,28%);gap:2vw}
+    & .step-track {background:#09050bd9;padding:15px 12px 25px}
+    & .step-panel {background:none}
+    & .step-track li:not(.active) {color:var(--text-secondary)}
+    & .step-number {background:#51223a}
+    & .step-intro :is(h1,h2) {font:bold 1.8rem var(--font-heading)}
+    & :is(.ai-result,.ingredient-list,.selected-list,.category-tabs button:not(.active)) {background:#120a0e;border-color:var(--border-soft);color:var(--text-secondary)}
+    & .workflow-step {background:none;box-shadow:none;border-radius:0}
+    & :is(.step-heading,.ai-panel,.notice,.preview-image-actions,.selected-row,.ingredient-item,.ingredient-columns > div,.step-row,.analysis-result) {
+        background:#190f16;color:var(--text-primary);border-color:var(--border-soft);
+    }
+    & .live-preview {min-height:0;padding:20px}
+    & .preview-image {height:auto;aspect-ratio:1;margin:-20px -20px 16px;background:var(--ink)}
+}
+[data-theme="reflux"] body.auth-page::before {
+    background:linear-gradient(90deg,transparent 32%,#10040bfa 72%),url(bar.webp) right 23vw center / cover;
+    background-repeat:no-repeat;
+    filter:none;
+}
+@media (prefers-reduced-motion:reduce) {
+    [data-theme="reflux"] * {transition:none!important;animation:none!important}
+}
+
+.bar-portrait,.auth-portrait,.sound-toggle {display:none}
+[data-theme="reflux"] .bar-portrait {
+    display:block;
+    align-self:center;
+    position:relative;
+    height:min(19vh,13vw,210px);
+    aspect-ratio:900/660;
+    margin-bottom:-1.7vh;
+    pointer-events:none;
+}
+.bar-portrait:has([hidden]) {
+    background:url(bar.webp) center top / 167% auto;
+    mask-image:radial-gradient(ellipse 54% 66% at 50% 50%,black 65%,transparent 99%);
+}
+.bar-portrait canvas,.auth-portrait canvas {
+    width:100%;
+    display:block;
+    filter:brightness(1.22) saturate(1.18);
+}
+[data-theme="reflux"] .auth-portrait {
+    display:block;
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+    z-index:-1;
+}
+.auth-portrait #bar-stage {
+    height:100%;
+    background:linear-gradient(90deg,transparent 32%,#10040bfa 72%),url(empty-bar.webp) right 23vw center / cover no-repeat;
+}
+.auth-portrait canvas {
+    position:absolute;
+    left:27%;
+    translate:-50%;
+    width:min(57vw,102vh);
+    height:74%;
+}
+[data-theme="reflux"] header .sound-toggle {
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    width:38px;
+    height:38px;
+    min-height:0;
+    margin:0;
+    padding:7px;
+    background:#10070c99;
+    border:1px solid var(--border-soft);
+    box-shadow:none;
+    color:var(--ivory);
+}
+[data-theme="reflux"] header .sound-toggle:hover {color:var(--rose)}
+.sound-toggle svg {width:100%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sound-toggle[aria-pressed=true] .muted,.sound-toggle[aria-pressed=false] .waves {display:none}
+.auth-page .sound-toggle {margin-left:auto!important}
+@media(max-height:660px) {
+    [data-theme="reflux"] .site-navigation:has([data-page="admin"]:not([hidden])) .bar-portrait {height:14vh}
+}

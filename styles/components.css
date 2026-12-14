@@ -133,14 +133,6 @@ header h1 a:hover::after {
     color: var(--accent-primary);
 }
 
-.user-menu {
-    position: relative;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 8px;
-}
-
 .user-chip {
     display: inline-flex;
     align-items: center;
@@ -178,58 +170,6 @@ header h1 a:hover::after {
     white-space: nowrap;
     overflow: hidden;
     text-overflow: ellipsis;
-}
-
-.user-dropdown {
-    position: absolute;
-    top: calc(100% + 6px);
-    right: 0;
-    min-width: 188px;
-    padding: 8px;
-    border-radius: var(--radius-md);
-    border: 1px solid var(--border-soft);
-    background: color-mix(in srgb, var(--bg-elev-1) 94%, transparent);
-    box-shadow: var(--shadow-soft);
-    display: grid;
-    gap: 6px;
-    opacity: 0;
-    transform: translateY(-6px);
-    pointer-events: none;
-    transition: opacity 0.18s ease, transform 0.18s ease;
-    z-index: 50;
-}
-
-.user-menu.is-open .user-dropdown {
-    opacity: 1;
-    transform: translateY(0);
-    pointer-events: auto;
-}
-
-.user-dropdown-item {
-    display: inline-flex;
-    align-items: center;
-    justify-content: flex-start;
-    width: 100%;
-    min-height: 40px;
-    padding: 8px 10px;
-    border-radius: var(--radius-sm);
-    border: 1px solid transparent;
-    background: color-mix(in srgb, var(--bg-elev-2) 66%, transparent);
-    color: var(--text-primary);
-    text-decoration: none;
-    font-family: var(--font-ui);
-    font-size: var(--fs-sm);
-    font-weight: 700;
-    cursor: pointer;
-    box-shadow: none;
-    transition: border-color 0.18s ease, background-color 0.18s ease;
-}
-
-.user-dropdown-item:hover {
-    border-color: var(--border-strong);
-    background: color-mix(in srgb, var(--accent-primary) 14%, var(--bg-elev-2));
-    transform: none;
-    filter: none;
 }
 
 main {

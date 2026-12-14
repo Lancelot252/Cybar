@@ -1,7 +1,8 @@
 (function () {
     const STORAGE_KEY = 'cybar_theme';
-    const THEMES = ['neon'];
-    const DEFAULT_THEME = 'neon';
+    const THEMES = ['neon', 'reflux'];
+    const DEFAULT_THEME = 'reflux';
+    const desktop = matchMedia('(min-width: 1024px) and (min-height: 560px)');
     const root = document.documentElement;
 
     function normalizeTheme(theme) {
@@ -27,13 +28,14 @@
 
     function applyTheme(theme) {
         const normalized = normalizeTheme(theme);
-        root.dataset.theme = normalized;
-        return normalized;
+        root.dataset.theme = desktop.matches ? normalized : 'neon';
+        return root.dataset.theme;
     }
 
     function setTheme(theme) {
-        const normalized = applyTheme(theme);
-        const persisted = safeWriteTheme(normalized);
+        preference = normalizeTheme(theme);
+        const normalized = applyTheme(preference);
+        const persisted = safeWriteTheme(preference);
 
         document.dispatchEvent(new CustomEvent('cybarThemeChanged', {
             detail: {
@@ -49,19 +51,17 @@
     }
 
     function getTheme() {
-        const normalized = normalizeTheme(root.dataset.theme || safeReadThemeRaw());
-        if (root.dataset.theme !== normalized) {
-            root.dataset.theme = normalized;
-        }
-        return normalized;
+        return root.dataset.theme;
     }
 
-    const initialRaw = safeReadThemeRaw();
-    const initialTheme = normalizeTheme(initialRaw);
-    applyTheme(initialTheme);
-    if (initialRaw !== initialTheme) {
-        safeWriteTheme(initialTheme);
-    }
+    let preference = normalizeTheme(safeReadThemeRaw());
+    applyTheme(preference);
+    desktop.addEventListener('change', () => {
+        const theme = applyTheme(preference);
+        document.dispatchEvent(new CustomEvent('cybarThemeChanged', {
+            detail: { theme, viewport: true }
+        }));
+    });
 
     window.CybarTheme = {
         getTheme,
