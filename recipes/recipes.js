@@ -8,7 +8,7 @@ document.addEventListener('DOMContentLoaded', () => {
     let handPage = 0;
     let selectionTimer;
     let selectedCard;
-    const DEFAULT_RECIPE_IMAGE = '/uploads/cocktails/jiu.jpg';
+    const DEFAULT_RECIPE_IMAGE = '/styles/cocktail-default.jpg';
     const DEFAULT_AVATAR = '/uploads/avatars/default-avatar.svg';
 
     const recipesContainer = document.getElementById('recipes-container');

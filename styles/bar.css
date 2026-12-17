@@ -1,4 +1,37 @@
-.bar-board,.bar-credit,#home-recommendations-list[hidden] {display:none}
+.bar-board,#home-recommendations-list[hidden] {display:none}
+.cybar-home-footer .bar-credit {
+    display:block;
+    font:12px/1.4 var(--font-body);
+}
+.cybar-site-notice {
+    position:relative;
+    margin:.22rem 0 0;
+    font:12px/1.5 var(--font-body);
+}
+.cybar-site-notice > summary {
+    width:fit-content;
+    margin-inline:auto;
+    color:var(--text-primary);
+    cursor:pointer;
+    text-underline-offset:.22em;
+}
+.cybar-site-notice > summary:hover {text-decoration:underline}
+.cybar-site-notice > summary:focus-visible {outline:2px solid currentColor;outline-offset:3px}
+.cybar-notice-panel {
+    width:min(29rem,calc(100vw - 2rem));
+    margin:.45rem auto 0;
+    padding:.65rem .8rem;
+    box-sizing:border-box;
+    text-align:left;
+    background:var(--bg-elev-1);
+    color:var(--text-primary);
+    border:1px solid var(--border-soft);
+    border-radius:4px;
+    overflow-wrap:anywhere;
+}
+.cybar-notice-panel ul {margin:0;padding:0;list-style:none}
+.cybar-notice-panel li + li {margin-top:.45rem}
+[data-theme="reflux"] .cybar-site-notice > summary {margin-inline:0}
 .page-home .skin-toggle {
     font:inherit;
     padding:.25em .7em;
@@ -58,8 +91,29 @@ html[data-theme="reflux"] .page-home {
         clip-path:var(--brush);
         transform:rotate(-3deg);
     }
-    & footer {position:absolute;bottom:1vh;left:2vw;width:auto}
-    & .bar-credit {display:block;color:#c198aa;font:12px var(--font-body)}
+    & footer.cybar-home-footer {
+        position:absolute;
+        bottom:1vh;
+        left:2vw;
+        width:auto;
+        max-width:calc(100% - 4vw);
+        text-align:left;
+        z-index:4;
+    }
+    & .bar-credit {color:#e0b9cc}
+    & .cybar-site-notice > summary {color:#f7dce7}
+    & .cybar-notice-panel {
+        position:absolute;
+        bottom:calc(100% + .45rem);
+        left:0;
+        max-height:55vh;
+        overflow:auto;
+        background:#180c15f7;
+        color:#f7e4ee;
+        border-color:#a86486;
+        box-shadow:0 .6rem 2rem #0009;
+    }
+    & .cybar-notice-panel a {color:#ffb4d0}
     & #home-recommendations-section {
         position:absolute;
         inset:69% 0 0;
@@ -90,7 +144,7 @@ html[data-theme="reflux"] .page-home {
 .bar-board::after {left:auto;right:-4px;background:#168e81}
 .bar-bunny {position:absolute;width:47%;left:26%;bottom:93%}
 .bar-bunny g {filter:drop-shadow(0 0 5px #fa20ac)}
-.bar-board :is(a,button) {
+.bar-board :is(a,button):not([hidden]) {
     display:flex;align-items:center;justify-content:center;gap:.55em;
     font:bold min(2vw,3.5vh) var(--font-heading);
     text-decoration:none;color:#fff6eb;
@@ -107,6 +161,57 @@ html[data-theme="reflux"] .page-home {
 #bar-refresh:is(:hover,:focus-visible) {background:#ff91b6}
 #bar-refresh:disabled svg {animation:spin .6s linear infinite}
 #bar-refresh svg {stroke-width:3}
+.bar-board-surface {perspective:70vh}
+.bar-board-rotor {
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    transform-style:preserve-3d;
+    transition:transform .44s cubic-bezier(.22,.75,.28,1);
+}
+.bar-board.is-flipped .bar-board-rotor {transform:rotateY(180deg)}
+.bar-board-face {
+    grid-area:1 / 1;
+    backface-visibility:hidden;
+    min-width:0;
+}
+.bar-board-face[inert] {pointer-events:none}
+.bar-board-face--back {
+    transform:rotateY(180deg);
+    display:grid;
+    align-content:center;
+    min-height:27.5vh;
+}
+.bar-board-caption {
+    margin:0 0 .3vh;
+    color:#ffa3bf;
+    text-align:center;
+    font:700 clamp(13px,1.2vw,18px) var(--font-heading);
+    letter-spacing:.12em;
+}
+.bar-board .bar-board-shortcuts a:not([hidden]) {height:clamp(42px,7.5vh,76px)}
+.bar-board .bar-board-guest {margin:0}
+.bar-board .bar-board-guest a:not([hidden]) {
+    height:auto;
+    min-height:44px;
+    padding:.5em 0;
+    font-size:clamp(13px,1.15vw,18px);
+}
+.logged-in .bar-board-guest {display:none}
+.bar-board #bar-board-flip {
+    width:100%;
+    height:auto;
+    min-height:36px;
+    margin:1.1vh 0 0;
+    padding:.35em .2em;
+    border:1px solid #d7789a99;
+    border-radius:2px;
+    background:#210b18;
+    color:#ffd4e0;
+    font:700 clamp(13px,1.15vw,17px) var(--font-heading);
+    box-shadow:none;
+}
+.bar-board #bar-board-flip:is(:hover,:focus-visible) {background:#521530;color:#fff6eb}
+.bar-board #bar-board-flip:focus-visible {outline:2px solid #ffd4e0;outline-offset:3px}
 .drink {
     position:relative;
     width:19vw;

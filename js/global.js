@@ -10,6 +10,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function createMenuIcon(name) {
         const icons = {
+            menu: '<path d="M5 7h14M5 12h14M5 17h14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>',
             profile: '<circle cx="12" cy="7" r="4"/><path d="M4 21a8 8 0 0 1 16 0Z"/>',
             home: '<path d="M2 4h20L12 15ZM12 15v6m-5 0h10M6 8h12"/>',
             recipes: '<path d="M6 5h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 9h8M8 13h8M8 17h5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>',
@@ -90,6 +91,176 @@ document.addEventListener('DOMContentLoaded', () => {
         userStatusDiv.append(userChip, logout);
     }
 
+    function isAuthPage() {
+        return location.pathname.startsWith('/auth/');
+    }
+
+    function setupGlobalHoverMenu() {
+        if (isAuthPage()) {
+            return null;
+        }
+
+        const header = document.querySelector('header');
+        if (!header) {
+            return null;
+        }
+
+        const shell = document.createElement('div');
+        shell.className = 'global-menu-shell';
+        shell.innerHTML = `
+            <button id="global-menu-trigger" class="global-menu-trigger" type="button" aria-label="展开导航菜单" aria-controls="global-hover-menu" aria-expanded="false">
+                <span class="trigger-icon" aria-hidden="true">${createMenuIcon('menu')}</span>
+            </button>
+            <nav id="global-hover-menu" class="global-hover-menu" aria-label="全站导航" aria-hidden="true" inert>
+                <div class="global-menu-items">
+                    <a href="/" class="global-menu-link">${createMenuIcon('home')}<span>推荐首页</span></a>
+                    <a href="/recipes/" class="global-menu-link">${createMenuIcon('recipes')}<span>查看配方</span></a>
+                    <a href="/calculator/" class="global-menu-link">${createMenuIcon('calculator')}<span>计算酒精度</span></a>
+                    <a href="/custom/" class="global-menu-link menu-link-custom" hidden>${createMenuIcon('custom')}<span>新配方</span></a>
+                    <a href="/admin/" class="global-menu-link menu-link-admin" hidden>${createMenuIcon('admin')}<span>后台管理</span></a>
+                </div>
+            </nav>
+        `;
+
+        header.insertAdjacentElement('afterend', shell);
+        document.body.classList.add('has-global-menu');
+
+        const trigger = shell.querySelector('#global-menu-trigger');
+        const panel = shell.querySelector('#global-hover-menu');
+        const menuItems = shell.querySelector('.global-menu-items');
+        const customLink = shell.querySelector('.menu-link-custom');
+        const adminLink = shell.querySelector('.menu-link-admin');
+        for (const link of panel.querySelectorAll('a')) {
+            const route = link.getAttribute('href');
+            if (route === '/' ? location.pathname === '/' : location.pathname.startsWith(route)) {
+                link.setAttribute('aria-current', 'page');
+            }
+        }
+
+        const hoverMedia = window.matchMedia('(hover: hover) and (pointer: fine)');
+        let closeTimer = null;
+
+        function syncHeaderHeight() {
+            const h = header.getBoundingClientRect().height;
+            document.documentElement.style.setProperty('--global-header-height', `${h}px`);
+        }
+
+        function syncMenuPanelHeight() {
+            if (!menuItems) return;
+            const panelHeight = Math.ceil(menuItems.getBoundingClientRect().height);
+            shell.style.setProperty('--global-menu-panel-height', `${panelHeight}px`);
+        }
+
+        function syncShellMetrics() {
+            syncHeaderHeight();
+            syncMenuPanelHeight();
+        }
+
+        function openMenu() {
+            shell.classList.add('is-open');
+            trigger.setAttribute('aria-expanded', 'true');
+            trigger.setAttribute('aria-label', '收起导航菜单');
+            panel.setAttribute('aria-hidden', 'false');
+            panel.inert = false;
+        }
+
+        function closeMenu() {
+            shell.classList.remove('is-open');
+            trigger.setAttribute('aria-expanded', 'false');
+            trigger.setAttribute('aria-label', '展开导航菜单');
+            panel.setAttribute('aria-hidden', 'true');
+            panel.inert = true;
+        }
+
+        function delayedClose() {
+            if (closeTimer) {
+                clearTimeout(closeTimer);
+            }
+            closeTimer = setTimeout(() => {
+                closeMenu();
+            }, 160);
+        }
+
+        function clearDelayedClose() {
+            if (!closeTimer) return;
+            clearTimeout(closeTimer);
+            closeTimer = null;
+        }
+
+        trigger.addEventListener('click', (event) => {
+            if (hoverMedia.matches && event.detail > 0) {
+                clearDelayedClose();
+                openMenu();
+                return;
+            }
+            if (shell.classList.contains('is-open')) {
+                closeMenu();
+            } else {
+                openMenu();
+            }
+        });
+
+        trigger.addEventListener('keydown', (event) => {
+            if (event.key === 'Enter' || event.key === ' ') {
+                event.preventDefault();
+                trigger.click();
+            }
+        });
+
+        shell.addEventListener('pointerenter', () => {
+            if (!hoverMedia.matches) return;
+            clearDelayedClose();
+            openMenu();
+        });
+
+        shell.addEventListener('pointerleave', () => {
+            if (!hoverMedia.matches) return;
+            delayedClose();
+        });
+
+        // Header is a "safe hover zone" only after menu is already open.
+        // This keeps the dropdown from collapsing when pointer moves onto header,
+        // but never opens menu from header hover alone.
+        header.addEventListener('pointerenter', () => {
+            if (!hoverMedia.matches) return;
+            if (!shell.classList.contains('is-open')) return;
+            clearDelayedClose();
+        });
+
+        header.addEventListener('pointerleave', (event) => {
+            if (!hoverMedia.matches) return;
+            if (!shell.classList.contains('is-open')) return;
+            const nextTarget = event.relatedTarget;
+            if (nextTarget && shell.contains(nextTarget)) return;
+            delayedClose();
+        });
+
+        document.addEventListener('click', (event) => {
+            if (!shell.classList.contains('is-open')) return;
+            if (shell.contains(event.target)) return;
+            closeMenu();
+        });
+
+        document.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && shell.classList.contains('is-open')) {
+                closeMenu();
+                trigger.focus();
+            }
+        });
+
+        panel.querySelectorAll('a').forEach(link => {
+            link.addEventListener('click', () => {
+                closeMenu();
+            });
+        });
+
+        syncShellMetrics();
+        window.addEventListener('resize', syncShellMetrics);
+        window.addEventListener('load', syncShellMetrics);
+
+        return { shell, customLink, adminLink, syncShellMetrics, closeMenu };
+    }
+
     const navigation = document.createElement('nav');
     navigation.className = 'site-navigation';
     navigation.setAttribute('aria-label', '全站导航');
@@ -116,10 +287,70 @@ document.addEventListener('DOMContentLoaded', () => {
     }
     document.querySelector('header').after(navigation);
     const { custom: customLink, admin: adminLink } = links;
+    const neonMenu = setupGlobalHoverMenu();
+    function updateNavigationTheme() {
+        const neon = document.documentElement.dataset.theme !== 'reflux';
+        navigation.hidden = Boolean(neonMenu && neon);
+        if (!neonMenu) return;
+        neonMenu.shell.hidden = !neon;
+        neonMenu.shell.inert = !neon;
+        document.body.classList.toggle('has-global-menu', neon);
+        if (neon) neonMenu.syncShellMetrics();
+        else neonMenu.closeMenu();
+    }
+    document.addEventListener('cybarThemeChanged', updateNavigationTheme);
+    updateNavigationTheme();
+    function updateShortcutVisibility(loggedIn, admin) {
+        setElementVisible(customLink, loggedIn);
+        setElementVisible(adminLink, admin);
+        if (!neonMenu) return;
+        setElementVisible(neonMenu.customLink, loggedIn);
+        setElementVisible(neonMenu.adminLink, admin);
+        if (!neonMenu.shell.hidden) neonMenu.syncShellMetrics();
+    }
+    const board = document.querySelector('.bar-board');
+    const front = document.getElementById('bar-board-front');
+    const back = document.getElementById('bar-board-back');
+    const flip = document.getElementById('bar-board-flip');
+    const shortcuts = back?.querySelector('.bar-board-shortcuts');
+
+    if (board && front && back && flip && shortcuts) {
+        function setBoardFace(isBack) {
+            board.classList.toggle('is-flipped', isBack);
+            flip.setAttribute('aria-pressed', String(isBack));
+            flip.querySelector('span').textContent = isBack ? '翻回 · 酒单' : '翻面 · 功能';
+            front.inert = isBack;
+            back.inert = !isBack;
+            front.setAttribute('aria-hidden', String(isBack));
+            back.setAttribute('aria-hidden', String(!isBack));
+        }
+
+        function placeHomeShortcuts() {
+            if (document.documentElement.dataset.theme === 'reflux') {
+                shortcuts.append(customLink, adminLink);
+                navigation.classList.add('is-in-bar-board');
+            } else {
+                navigation.insertBefore(customLink, links.profile);
+                navigation.append(adminLink);
+                navigation.classList.remove('is-in-bar-board');
+                setBoardFace(false);
+            }
+        }
+
+        flip.addEventListener('click', () => setBoardFace(!board.classList.contains('is-flipped')));
+        board.addEventListener('keydown', event => {
+            if (event.key === 'Escape' && board.classList.contains('is-flipped')) {
+                event.preventDefault();
+                setBoardFace(false);
+                flip.focus();
+            }
+        });
+        document.addEventListener('cybarThemeChanged', placeHomeShortcuts);
+        placeHomeShortcuts();
+    }
 
     setElementVisible(loginPrompt, false);
-    setElementVisible(customLink, false);
-    setElementVisible(adminLink, false);
+    updateShortcutVisibility(false, false);
 
     fetch('/api/auth/status')
         .then(response => response.json())
@@ -128,17 +359,15 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.body.classList.add('logged-in');
                 document.body.classList.remove('logged-out');
 
-                setElementVisible(customLink, true);
                 setElementVisible(links.profile, true);
                 setElementVisible(loginPrompt, false);
 
                 const userRole = data.role;
+                updateShortcutVisibility(true, userRole === 'admin');
                 if (userRole === 'admin') {
                     document.body.classList.add('is-admin');
-                    setElementVisible(adminLink, true);
                 } else {
                     document.body.classList.remove('is-admin');
-                    setElementVisible(adminLink, false);
                 }
                 document.body.classList.remove('is-god');
 
@@ -153,8 +382,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 document.body.classList.add('logged-out');
                 document.body.classList.remove('logged-in', 'is-admin', 'is-god');
 
-                setElementVisible(customLink, false);
-                setElementVisible(adminLink, false);
+                updateShortcutVisibility(false, false);
                 setElementVisible(loginPrompt, true);
 
                 renderGuestStatus();
@@ -168,8 +396,7 @@ document.addEventListener('DOMContentLoaded', () => {
             document.body.classList.add('logged-out');
             document.body.classList.remove('logged-in', 'is-admin', 'is-god');
 
-            setElementVisible(customLink, false);
-            setElementVisible(adminLink, false);
+            updateShortcutVisibility(false, false);
             setElementVisible(loginPrompt, true);
 
             renderGuestStatus();

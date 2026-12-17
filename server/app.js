@@ -20,6 +20,44 @@ if (process.env.NODE_ENV === 'production') {
     // Trust its X-Forwarded-Proto header so secure session cookies are issued.
     app.set('trust proxy', 1);
 }
+app.use(session({
+    secret: process.env.SESSION_SECRET || 'development-only-change-me',
+    resave: false,
+    saveUninitialized: false,
+    cookie: {
+        secure: process.env.NODE_ENV === 'production',
+        httpOnly: true,
+        sameSite: 'lax',
+        maxAge: 7 * 24 * 60 * 60 * 1000
+    }
+}));
+
+// Use the authenticated session, not a browser preference, for the private theme.
+function canUseFanTheme(req) {
+    return Boolean(req.session?.userId && req.session.username === '252' && req.session.role === 'admin');
+}
+app.get('/api/site/theme-access', (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    res.json({ fanTheme: canUseFanTheme(req) });
+});
+
+const fanThemeAssets = new Set(['/styles/bar.webp', '/styles/empty-bar.webp']);
+app.use((req, res, next) => {
+    let assetPath;
+    try {
+        assetPath = path.posix.normalize(decodeURIComponent(req.path).replace(/\\/g, '/')).toLowerCase();
+    } catch (_) {
+        return next();
+    }
+    if (!fanThemeAssets.has(assetPath)) return next();
+    res.set('Cache-Control', 'private, no-store');
+    if (!canUseFanTheme(req)) return res.sendStatus(404);
+    next();
+});
+
+// Keep older clients and saved recipe URLs working after moving the packaged fallback.
+app.get('/uploads/cocktails/jiu.jpg', (_req, res) => res.redirect(302, '/styles/cocktail-default.jpg'));
+
 // Serve only the public UI and uploads. The project root also contains SQL snapshots.
 for (const dir of ['admin', 'auth', 'calculator', 'custom', 'js', 'profile', 'recipes', 'styles', 'uploads']) {
     app.use('/' + dir, express.static(path.join(ROOT_DIR, dir)));
@@ -53,6 +91,8 @@ for (const number of ['02', '03', '05', '07', '09', '11', '13', '15', 'MABATAKI'
     clips.set('idle' + number, 'STANDBY_A_TYPEA_20261014/' + file + '/' + file + '.mp4');
 }
 app.get('/local-bar/:clip', (req, res) => {
+    res.set('Cache-Control', 'private, no-store');
+    if (!canUseFanTheme(req)) return res.sendStatus(404);
     const file = clips.get(req.params.clip);
     const local = ['127.0.0.1', '::1', '::ffff:127.0.0.1'].includes(req.socket.remoteAddress)
         && ['localhost', '127.0.0.1', '[::1]'].includes(req.hostname)
@@ -61,24 +101,12 @@ app.get('/local-bar/:clip', (req, res) => {
         return res.sendStatus(404);
     }
     res.set('Cross-Origin-Resource-Policy', 'same-origin');
-    res.set('Cache-Control', local ? 'private, no-store' : 'private, max-age=86400');
     res.sendFile(path.resolve(movieRoot, file), error => {
         if (error && !res.headersSent) res.sendStatus(404);
     });
 });
 app.use(express.json({ limit: '1mb' }));
 app.use(express.urlencoded({ extended: true }));
-app.use(session({
-    secret: process.env.SESSION_SECRET || 'development-only-change-me',
-    resave: false,
-    saveUninitialized: false,
-    cookie: {
-        secure: process.env.NODE_ENV === 'production',
-        httpOnly: true,
-        sameSite: 'lax',
-        maxAge: 7 * 24 * 60 * 60 * 1000
-    }
-}));
 
 const pageVisitCounts = { '/': 0, '/recipes/': 0, '/calculator/': 0, '/admin/': 0 };
 app.use((req, _res, next) => {

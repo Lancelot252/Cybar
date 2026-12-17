@@ -61,6 +61,7 @@ html[data-theme="reflux"] {
 }
 [data-theme="reflux"] .page-home .site-navigation a:not([data-page="custom"],[data-page="admin"]) {display:none}
 [data-theme="reflux"] .page-home .site-navigation a:hover {color:var(--accent-primary)}
+[data-theme="reflux"] .page-home .site-navigation.is-in-bar-board {display:none}
 [data-theme="reflux"] body:not(.page-home) {
     background:var(--ink);
     isolation:isolate;

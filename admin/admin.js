@@ -708,7 +708,7 @@ async function loadRecipesForAdmin(page = 1) { // Accept page number
             const imgCell = document.createElement('td');
             imgCell.className = 'admin-thumb-wrap';
             const img = document.createElement('img');
-            img.src = recipe.image || '/uploads/cocktails/jiu.jpg';
+            img.src = recipe.image || '/styles/cocktail-default.jpg';
             img.alt = '酒品图片';
             img.className = 'admin-recipe-thumb';
             imgCell.appendChild(img);

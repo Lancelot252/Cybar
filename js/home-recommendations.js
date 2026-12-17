@@ -6,7 +6,7 @@ document.addEventListener('DOMContentLoaded', () => {
     const barRefresh = document.getElementById('bar-refresh');
     const toggle = document.querySelector('.skin-toggle');
     const inBar = () => window.CybarTheme.getTheme() === 'reflux';
-    const DEFAULT_IMAGE = '/uploads/cocktails/jiu.jpg';
+    const DEFAULT_IMAGE = '/styles/cocktail-default.jpg';
 
     if (!section || !list || !status) {
         return;

@@ -84,7 +84,13 @@ function displayRecipeDetail(recipe) {
     imageWrap.className = 'recipe-image-wrap';
     const image = document.createElement('img');
     image.className = 'recipe-main-image';
-    image.src = recipe.image || '/uploads/cocktails/jiu.jpg';
+    image.onerror = () => {
+        image.onerror = null;
+        if (image.getAttribute('src') !== '/styles/cocktail-default.jpg') {
+            image.src = '/styles/cocktail-default.jpg';
+        }
+    };
+    image.src = recipe.image || '/styles/cocktail-default.jpg';
     image.alt = recipe.name || '配方成品图';
     image.addEventListener('click', () => {
         window.open(image.src, '_blank', 'noopener');

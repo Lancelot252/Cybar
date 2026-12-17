@@ -4,15 +4,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <script src="/js/theme.js"></script>
+    <script src="/js/theme.js?v=private-theme-1"></script>
     <link rel="stylesheet" href="/styles/theme-tokens.css">
     <link rel="stylesheet" href="/styles/theme-neon.css">
     <link rel="stylesheet" href="/styles/components.css">
-    <link rel="stylesheet" href="/styles/layout.css">
-    <link rel="stylesheet" href="/styles/bar.css">
+    <link rel="stylesheet" href="/styles/layout.css?v=neon-menu-1">
+    <link rel="stylesheet" href="/styles/bar.css?v=board3">
     <title>Cybar - 推荐首页</title>
     <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="/styles/venue.css">
+    <link rel="stylesheet" href="/styles/venue.css?v=board2">
     <script defer src="/js/bar-player.js"></script>
     <script defer src="/js/bar-sound.js"></script>
 </head>
@@ -21,7 +21,7 @@
     <div id="bar-stage" hidden aria-hidden="true"><canvas width="900" height="660"></canvas></div>
     <header>
         <h1><a href="/">Cybar</a></h1>
-        <button class="reflux-only skin-toggle" type="button" aria-label="切换主题"></button>
+        <button class="reflux-only skin-toggle" type="button" aria-label="切换主题" data-fan-theme-only hidden style="display:none"></button>
         <div id="user-status">
             <!-- Status will be loaded here by global.js -->
             <a href="/auth/login/">登录</a> | <a href="/auth/register/">注册</a>
@@ -35,9 +35,24 @@
                 <g fill="#ff5bcf"><ellipse cx="60" cy="61" rx="5" ry="7"/><ellipse cx="89" cy="62" rx="5" ry="7"/></g>
                 <path d="M39 95Q31 74 45 75T53 94M99 95Q92 73 105 74T113 96" fill="#120813" stroke="#68214a"/>
             </svg>
-            <a href="/recipes/"><svg viewBox="0 0 24 24"><path d="M12 5Q6 2 1 5V21Q6 18 12 21Q18 18 23 21V5Q18 2 12 5V21M4 9h5m-5 4h5m6-4h5m-5 4h5"/></svg>全部配方</a>
-            <a href="/calculator/"><svg viewBox="0 0 24 24"><rect x="4" y="1" width="16" height="22" rx="2"/><path d="M7 5h10v4H7ZM7 13h2m2 0h2m2 0h2M7 17h2m2 0h2m2 0h2"/></svg>计算酒精度</a>
-            <button id="bar-refresh" type="button"><svg viewBox="0 0 24 24"><path d="M1 6H6L17 18H22M1 18H6L10 14M14 10L17 6H22M19 3L22 6L19 9M19 15L22 18L19 21"/></svg>换一批</button>
+            <div class="bar-board-surface">
+                <div class="bar-board-rotor">
+                    <div id="bar-board-front" class="bar-board-face bar-board-face--front">
+                    <a href="/recipes/"><svg viewBox="0 0 24 24"><path d="M12 5Q6 2 1 5V21Q6 18 12 21Q18 18 23 21V5Q18 2 12 5V21M4 9h5m-5 4h5m6-4h5m-5 4h5"/></svg>全部配方</a>
+                    <a href="/calculator/"><svg viewBox="0 0 24 24"><rect x="4" y="1" width="16" height="22" rx="2"/><path d="M7 5h10v4H7ZM7 13h2m2 0h2m2 0h2M7 17h2m2 0h2m2 0h2"/></svg>计算酒精度</a>
+                    <button id="bar-refresh" type="button"><svg viewBox="0 0 24 24"><path d="M1 6H6L17 18H22M1 18H6L10 14M14 10L17 6H22M19 3L22 6L19 9M19 15L22 18L19 21"/></svg>换一批</button>
+                    </div>
+                    <div id="bar-board-back" class="bar-board-face bar-board-face--back" inert aria-hidden="true">
+                        <p class="bar-board-caption">吧台功能</p>
+                        <div class="bar-board-shortcuts"></div>
+                        <p class="bar-board-guest"><a href="/auth/login/">登录后可新建配方</a></p>
+                    </div>
+                </div>
+            </div>
+            <button id="bar-board-flip" type="button" aria-label="翻转吧台牌" aria-pressed="false" aria-controls="bar-board-front bar-board-back">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14-5L3 9m0-5v5h5m-4 4a8 8 0 0 0 14 5l3-3m0 5v-5h-5"/></svg>
+                <span>翻面 · 功能</span>
+            </button>
         </nav>
         <section class="home-hero ui-section">
             <h2>今日推荐</h2>
@@ -54,14 +69,23 @@
         </section>
     </main>
 
-    <footer>
-        <small class="bar-credit">《酒鬼女神的酒诡》非官方同人主题</small>
-        <p>Cybar · 252</p>
+    <footer class="cybar-home-footer">
+        <small class="bar-credit">Cybar · 252<span data-fan-theme-only hidden style="display:none"> ｜《酒鬼女神的酒诡》非官方同人主题</span></small>
+        <details class="cybar-site-notice">
+            <summary>关于本站与素材声明</summary>
+            <div class="cybar-notice-panel">
+                <ul>
+                    <li data-fan-theme-only hidden style="display:none"><strong>同人说明：</strong>Cybar 是独立的鸡尾酒配方站。酒诡主题为非官方同人设计，与游戏开发商、发行商无隶属或合作关系。</li>
+                    <li data-fan-theme-only hidden style="display:none"><strong>素材权利：</strong>游戏名称、角色、影像、音乐和标识的相关权利归各自权利人所有。注明来源不代表获得授权。<a href="https://alliance-arts.co.jp/zh-CN/news-detail/2795/" target="_blank" rel="noopener noreferrer">查看发行商二创指南</a>。</li>
+                    <li><strong>饮酒提示：</strong>配方与酒精度估算仅供参考。未达所在地法定饮酒年龄请勿饮酒；请适量饮酒，酒后勿驾车。</li>
+                </ul>
+            </div>
+        </details>
     </footer>
 
     <!-- global.js needs to check login status and show elements like .profile-link if logged in -->
-    <script src="/js/global.js"></script>
-    <script src="/js/home-recommendations.js"></script>
+    <script src="/js/global.js?v=neon-menu-1"></script>
+    <script src="/js/home-recommendations.js?v=cocktail-image-1"></script>
 </body>
 
 </html>
